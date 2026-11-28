@@ -1,4 +1,4 @@
-# 🦫 Beaver Server Observability — Beaver IM Logging & Observability Service
+# Beaver Server Observability — Beaver IM Logging & Observability Service
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
@@ -6,15 +6,15 @@
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ Group](https://img.shields.io/badge/QQ-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
-> **Standalone Beaver IM observability service** — Keeps core `beaver-server` lightweight (`beaverlog` writes only local logx/stdout without MQ or OpenSearch), while providing an **independent, optional value-added service** for centralized server log collection (Vector) and client log ingestion/querying (`observability_api` + OpenSearch). Core IM works normally without deploying this service.
->
-> **Current version: [3.0.4](VERSION)** (see [`VERSION`](VERSION))
+Keeps core `beaver-server` lightweight (`beaverlog` writes only local logx/stdout without MQ or OpenSearch), while providing an independent, optional value-added service for centralized server log collection (Vector) and client log ingestion/querying (`observability_api` + OpenSearch). Core IM works normally without deploying this service.
+
+**Current version: [3.0.4](VERSION)** (see [`VERSION`](VERSION))
 
 [English](README_EN.md) | [中文](README.md)
 
 ---
 
-## 🌟 Scope & Boundaries
+## Scope & Boundaries
 
 | Capability | Owner | Notes |
 |------------|-------|-------|
@@ -24,7 +24,7 @@
 | Analytics / tracking | Removed | No `im-platform-logs`, no MQ consumer, no aggregation fields |
 | Core repo logging | `beaver-server/utils/beaverlog` | Local output only |
 
-## 🏗️ Processes, Ports & Contracts
+## Processes, Ports & Contracts
 
 | Process | Port | Config |
 |---------|-----:|--------|
@@ -40,7 +40,7 @@
 - **Single index (`beaver-logs`)**: correlates server (`source=server`) and client (`main` / `render` / `flutter`) logs via `traceId` / `user_id`.
 - **Resilience**: malformed items in a batch are dropped individually; OpenSearch trips a 30s circuit breaker after 5 consecutive failures.
 
-## 🚀 Quick Start & Codegen
+## Quick Start & Codegen
 
 ```bash
 git clone https://github.com/beaver-im/beaver-server-observability.git
@@ -60,22 +60,22 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 
 Deployment manifests are in `deploy/docker-compose.yaml` (`observability_api` + `vector`).
 
-## 📚 Documentation & Resources
+## Documentation & Resources
 
-- 📖 [Full Documentation](https://wsrh8888.github.io/beaver-docs/)
-- 📝 [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md)
-- 💬 [QQ Group: 1013328597](https://qm.qq.com/q/82rbf7QBzO)
+- [Full Documentation](https://wsrh8888.github.io/beaver-docs/)
+- [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md)
+- [QQ Group: 1013328597](https://qm.qq.com/q/82rbf7QBzO)
 
-## 🔗 Related Projects
+## Related Projects
 
 | Group | Project | Repository | Description |
 |-------|---------|------------|-------------|
-| **Main** | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | Core backend microservices |
-| **Clients** | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | Mobile client (Flutter) |
+| Main | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | Core backend microservices |
+| Clients | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | Mobile client (Flutter) |
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | Desktop client (Electron) |
 | | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | Admin web console |
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth login portal |
-| **Server Subrepos** | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | Logging & observability service (this repo) |
+| Server Subrepos | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | Logging & observability service (this repo) |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent service (Python) |
 | | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | Admin APIs (`backend_admin`) |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | Audio/video call service (LiveKit) |
@@ -83,16 +83,16 @@ Deployment manifests are in `deploy/docker-compose.yaml` (`observability_api` + 
 | | beaver-server-open | [GitHub](https://github.com/beaver-im/beaver-server-open) | Open platform & bots |
 | | beaver-server-social | [GitHub](https://github.com/beaver-im/beaver-server-social) | Circles & moments |
 
-## 🤝 Contributing
+## Contributing
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 📄 License & Legal Disclaimer
+## License & Legal Disclaimer
 
 Licensed under the [MIT License](LICENSE). See [LICENSE](LICENSE) and [LEGAL.md](LEGAL.md) for attribution and commercial licensing details.
 
 Contact: [751135385@qq.com](mailto:751135385@qq.com)
 
-## ⭐ Star History
+## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=beaver-im/beaver-server-observability&type=Date)](https://star-history.com/#beaver-im/beaver-server-observability&Date)
