@@ -1,6 +1,18 @@
-# beaver-server-observability
+# 🦫 Beaver Server Observability — 海狸 IM 日志与可观测性服务
 
-日志与可观测性**增值服务**独立仓。核心仓 `beaver-server` 保持低配闭环：`beaverlog` 只写本地 logx/stdout，不接 MQ、不接 OpenSearch。
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Go](https://img.shields.io/badge/go-1.26.8-blue.svg)](https://golang.org/)
+[![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
+[![QQ群](https://img.shields.io/badge/QQ群-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
+
+> **海狸 IM 日志与可观测性独立仓** — 核心仓 `beaver-server` 保持低配闭环（`beaverlog` 只写本地 logx/stdout，不接 MQ、不接 OpenSearch），本仓作为**独立可选增值服务**统一承担服务端日志采集与客户端日志上报/检索，未部署本服务时核心 IM 仍可正常使用。
+>
+> **当前版本：[3.0.4](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 为准）
+
+[English](README_EN.md) | [中文](README.md)
+
+---
 
 本仓做两件事：**服务端运行日志的采集与检索**、**客户端日志的上报与落库**。
 “统计/埋点聚合”能力已删除（原 `track` 统计语义、`im-platform-logs` topic、日志 MQ consumer 全部移除），只保留日志本身。
@@ -61,7 +73,17 @@
 - 查询 API 只读，不写任何存储；OpenSearch 不可用时直接返回错误，不重试放大。
 - OpenSearch 连续失败 5 次熔断 30s，避免持续拨号耗尽本地端口。
 
-## 生成
+## 🚀 快速开始与代码生成
+
+```bash
+git clone https://github.com/beaver-im/beaver-server-observability.git
+cd beaver-server-observability
+go mod tidy
+go build ./...
+go test ./...
+```
+
+生成契约代码：
 
 ```bash
 cd app/observability/observability_api
@@ -73,4 +95,46 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 
 ## 部署
 
-`deploy/docker-compose.yaml` 包含 `observability_api` 与 `vector`，配置在 `deploy/*.yaml`。
+`deploy/docker-compose.yaml` 包含 `observability_api` 与 `vector`，配置在 `deploy/*.yaml` 与 `docker/vector/`。
+
+## 📚 文档与资源
+
+- 📖 **文档站**: [https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
+- 📝 [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
+- 💬 **QQ 群**: [1013328597](https://qm.qq.com/q/82rbf7QBzO)
+
+## 🔗 相关项目
+
+| 类别 | 项目 | 仓库地址 | 说明 |
+|------|------|----------|------|
+| **主仓** | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | 后端微服务主仓 |
+| **客户端** | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | 移动端（Flutter） |
+| | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | 桌面端（Electron） |
+| | beaver-manager | [GitHub](https://github.com/beaver-im/beaver-manager) | 后台管理系统 |
+| | beaver-oauth | [GitHub](https://github.com/beaver-im/beaver-oauth) | OAuth 授权登录 |
+| **服务端子包** | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | 日志与可观测性服务（本仓库） |
+| | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
+| | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin` |
+| | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
+| | beaver-server-online | [GitHub](https://github.com/beaver-im/beaver-server-online) | 在线文档服务（HTTP + Yjs WS） |
+| | beaver-server-open | [GitHub](https://github.com/beaver-im/beaver-server-open) | 开放平台 / 机器人服务 |
+| | beaver-server-social | [GitHub](https://github.com/beaver-im/beaver-server-social) | 圈子与动态服务 |
+
+## 🤝 贡献指南
+
+欢迎通过 Issue / Pull Request 参与贡献，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 📄 开源协议与免责声明
+
+本项目基于 [MIT](LICENSE) 协议开源，详见 [LICENSE](LICENSE)。
+
+- 闭源自用商用、二次开源均可免费，但须保留根目录 `LICENSE` 与源码版权注释，上线前端须保留「基于 海狸 IM (Beaver IM)」署名
+- 闭源交付第三方、去掉署名或对外 SaaS 收费运营请采购商业授权
+
+完整免责与署名规范：[LEGAL.md](LEGAL.md)
+商业授权说明：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
+联系：[751135385@qq.com](mailto:751135385@qq.com)
+
+## ⭐ Star 历史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=beaver-im/beaver-server-observability&type=Date)](https://star-history.com/#beaver-im/beaver-server-observability&Date)

@@ -1,0 +1,9 @@
+*.exe
+logs/
+.rocketmq_client_go
+node_modules
+
+# 生产配置与部署产物包（含明文密码/密钥）
+deploy/config_prod.yaml
+deploy/dist/
+deploy/vector-data/
