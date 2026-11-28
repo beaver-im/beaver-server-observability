@@ -1,0 +1,23 @@
+syntax = "v1"
+
+// 机器票换发：OAuth2 client_credentials，签出受众 observability:internal 的 Bearer。
+type (
+	MachineTokenReq {
+		ClientId     string `json:"clientId"` // 调用方 client_id
+		ClientSecret string `json:"clientSecret"` // 调用方 client_secret
+	}
+	MachineTokenRes {
+		AccessToken string `json:"accessToken"` // Bearer 令牌
+		TokenType   string `json:"tokenType"` // 固定 Bearer
+		ExpiresIn   int64  `json:"expiresIn"` // 有效期（秒）
+	}
+)
+
+@server (
+	group: machine
+)
+service observability {
+	@doc "机器票换发：校验 clientId/clientSecret 后签发 Bearer"
+	@handler MachineToken
+	post /beaver-observability/api/observability/machine/v1/token (MachineTokenReq) returns (MachineTokenRes)
+}

@@ -1,0 +1,24 @@
+Name: observability
+Host: 0.0.0.0
+Port: 22800
+# 北向服务发现：客户端日志上报经 gateway 转发到 observability_api，网关按 etcd 找地址。
+Etcd: 127.0.0.1:2379
+Log:
+  Encoding: json
+  TimeFormat: 2006-01-02T15:04:05
+  Stat: false
+# 机器面（东西向）：beaver-backend 用 client_credentials 换票后直连本服务查日志，不经网关。
+# 密钥命名规范 beaver-s2s-{签发方}-{接收方}-{32hex}：Secret 是本仓入站验票，
+# Clients 的键是调用方 yaml 的 Name，值必须与对端 RemoteProxy.Observability.ClientSecret 逐字一致。
+S2S:
+  Secret: beaver-s2s-observability-cbef1f7a31d2a9e3c87f0e06f18d0dec
+  Clients:
+    backend_admin:
+      ClientSecret: beaver-s2s-observability-backend-2ec6df8d7b2bd5e8e88111ed9fe25c56
+# 单索引：服务端日志（Vector 采集，source=server）与客户端日志（SDK 上报，source 由客户端自报：main/render/flutter）同桶，
+# 靠 source 字段区分，便于按 traceId / user_id 把两端日志串起来排查。
+OpenSearch:
+  Addr: https://127.0.0.1:9200
+  Username: admin
+  Password: 'Demo@123456'
+  LogIndex: beaver-logs

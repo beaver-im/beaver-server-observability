@@ -1,0 +1,26 @@
+syntax = "v1"
+
+// 客户端日志上报：公开面，客户端 SDK 批量上报后落到与服务端日志共用的 beaver-logs 索引。
+// 网关按六段路由的 group 段后缀 `_public` 通用放行（PublicPatterns 一条正则，无 action 级特例）。
+// 只做「日志」落库，不做统计聚合——统计能力已整体删除，不要再往这里加聚合/漏斗字段。
+// 字段按服务端白名单裁剪（level/message/module/source/user_id/device_id/platform/
+// project_name/version/timestamp），其余键丢弃，防止公开面把索引 mapping 撑爆。
+// source 采用客户端上报值（desktop=main|render、flutter=flutter），服务端只做小写归一，
+// 客户端没写时兜底 "client"。服务端日志由采集侧 Vector 打 source=server，不经过本接口。
+type (
+	ReportLogsReq {
+		Logs []map[string]interface{} `json:"logs"` // 每条一个扁平 JSON 对象，字段以服务端白名单为准
+	}
+	ReportLogsRes {
+		Accepted int `json:"accepted"` // 实际写入条数
+	}
+)
+
+@server (
+	group: log_public
+)
+service observability {
+	@doc "客户端日志上报"
+	@handler ReportLogs
+	post /beaver-observability/api/observability/log_public/v1/report (ReportLogsReq) returns (ReportLogsRes)
+}

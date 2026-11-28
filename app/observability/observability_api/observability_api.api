@@ -1,0 +1,6 @@
+// 日志可观测性服务入口：只 import 分类契约，不写路由。
+import "api/log.api"
+import "api/log_public.api"
+import "api/machine.api"
+
+// goctl api go -api observability_api.api -dir . --home ../../../template

@@ -1,0 +1,51 @@
+syntax = "v1"
+
+// 日志查询：机器面（beaver-backend 直连 S2S），不面向客户端。
+// 只有一个索引 beaver-logs，服务端运行日志与客户端日志同桶，靠 source 字段区分：
+//   server         = Vector 采集容器 stdout
+//   main / render  = 桌面客户端（主进程 / 渲染进程）经 log_public 上报
+//   flutter        = 移动端经 log_public 上报
+// source 是上报方自报的值，服务端不枚举白名单，新增端不需要改服务端。
+// 同桶的价值是能按 traceId / user_id 把两端日志串起来排查；要分开看时传 source 过滤即可。
+// 只有日志检索，没有统计聚合——统计能力已整体删除。
+type (
+	QueryLogsReq {
+		Source    string `json:"source,optional"`    // 来源过滤（server/main/render/flutter…），空=全部
+		Level     string `json:"level,optional"`     // 日志级别
+		Keyword   string `json:"keyword,optional"`   // 关键词（检索 message/module/caller/traceId）
+		StartTime int64  `json:"startTime,optional"` // 开始时间（毫秒）
+		EndTime   int64  `json:"endTime,optional"`   // 结束时间（毫秒）
+		Page      int32  `json:"page,optional"`      // 页码
+		PageSize  int32  `json:"pageSize,optional"`  // 每页条数
+	}
+	QueryLogsItem {
+		Level       string `json:"level"`       // 日志级别
+		Message     string `json:"message"`     // 日志内容
+		Source      string `json:"source"`      // 上报方自报来源（server/main/render/flutter…）
+		Module      string `json:"module"`      // 服务名（服务端）/ 业务模块（客户端）
+		Scene       string `json:"scene"`       // 服务端子模块
+		Caller      string `json:"caller"`      // 服务端打印位置（file:line）
+		TraceID     string `json:"traceId"`     // 链路 ID
+		UserID      string `json:"userId"`      // 用户 ID
+		DeviceID    string `json:"deviceId"`    // 设备 ID
+		Platform    string `json:"platform"`    // 客户端平台
+		ProjectName string `json:"projectName"` // 项目名（beaver-server / beaver-desktop / …）
+		Version     string `json:"version"`     // 版本
+		Timestamp   int64  `json:"timestamp"`   // 时间戳（毫秒）
+		CreatedAt   string `json:"createdAt"`   // 入库时间
+	}
+	QueryLogsRes {
+		Total int64           `json:"total"` // 总数
+		Logs  []QueryLogsItem `json:"logs"`  // 日志列表
+	}
+)
+
+@server (
+	group:      log
+	middleware: JwtS2s
+)
+service observability {
+	@doc "后台查询日志（beaver-logs，按 source 区分服务端/客户端）"
+	@handler QueryLogs
+	post /beaver-observability/api/observability/log/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
+}

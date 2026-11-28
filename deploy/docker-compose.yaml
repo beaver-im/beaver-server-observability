@@ -1,0 +1,21 @@
+services:
+  observability_api:
+    image: wsrh8888/observability_api:1.0.0
+    container_name: observability_api
+    network_mode: "host"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./observability.yaml:/etc/config.yaml:ro
+    restart: "no"
+    pull_policy: always
+
+  # 服务端日志采集：只读 docker.sock，收集业务容器 stdout 打 source=server 后写 beaver-logs（与客户端日志同桶）。
+  vector:
+    image: timberio/vector:0.46.1-alpine
+    container_name: vector
+    restart: "no"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./vector.yaml:/etc/vector/vector.yaml:ro
+      - ./vector-data:/var/lib/vector
+    command: --config /etc/vector/vector.yaml
