@@ -1,0 +1,19 @@
+# 部署配置批量替换规则（beaver-server-observability）—— 模板（占位符，需用 --config config_prod.yaml）
+# 用法：./config.sh --config config_prod.yaml
+# 脚本只改写 deploy/dist/ 产物里的服务 yaml（不含 docker-compose.yaml）；源码配置不动。
+#
+# 结构：rules -> 分组 -> 规则列表；old = 源码态值，new = 目标值。
+# ⚠️ 本文件含明文密钥，提交到开源仓库前请脱敏。
+rules:
+  etcd:
+    - name: Etcd 地址（宿主 2379:2379）
+      old: "REPLACE_ME_OLD_01"
+      new: "REPLACE_ME_NEW_01"
+
+  opensearch:
+    - name: OpenSearch 地址（宿主映射 19200:9200，HTTPS）
+      old: "REPLACE_ME_OLD_02"
+      new: "REPLACE_ME_NEW_02"
+    - name: OpenSearch 密码
+      old: "REPLACE_ME_OLD_03"
+      new: "REPLACE_ME_NEW_03"
