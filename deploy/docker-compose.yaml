@@ -1,5 +1,5 @@
 services:
-  observability_api:
+  observability:
     image: wsrh8888/observability_api:3.0.4
     container_name: observability_api
     network_mode: "host"
