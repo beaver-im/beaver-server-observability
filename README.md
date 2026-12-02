@@ -99,7 +99,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 
 ## 文档与资源
 
-- 文档站：[https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
+- 文档站：[https://beaver-im.github.io/beaver-docs/](https://beaver-im.github.io/beaver-docs/)
 - [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
 - QQ 群：[1013328597](https://qm.qq.com/q/82rbf7QBzO)
 
@@ -132,7 +132,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 - 闭源交付第三方、去掉署名或对外 SaaS 收费运营请采购商业授权
 
 完整免责与署名规范：[LEGAL.md](LEGAL.md)
-商业授权说明：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
+商业授权说明：[版权与商业授权](https://beaver-im.github.io/beaver-docs/community/license.html)
 联系：[751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star 历史

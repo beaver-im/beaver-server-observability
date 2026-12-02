@@ -68,7 +68,7 @@ go test ./...
   goctl api validate --api observability_api.api
   goctl api go --api observability_api.api --dir . --home ../../../template
   ```
-- **Copyright Header**: Keep the `beaver-server-header-v1` bilingual license header on Go source files.
+- **Copyright Header**: Keep the MIT license header (`SPDX-License-Identifier: MIT`) on Go source files.
 - **Schema & Surface Hygiene**: Keep `log_public` strictly allowlisted (`clientLogFields`) to avoid unbounded OpenSearch mapping growth; keep `query_logs` behind `JwtS2s`.
 
 ## 📝 Commit Guidelines
