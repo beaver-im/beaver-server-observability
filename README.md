@@ -99,7 +99,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 
 ## 文档与资源
 
-- 文档站：[https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
+- 文档站：[https://beaver-im.github.io/beaver-docs/](https://beaver-im.github.io/beaver-docs/)
 - [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
 - QQ 群：[1013328597](https://qm.qq.com/q/82rbf7QBzO)
 
@@ -114,7 +114,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth 授权登录 |
 | 服务端子包 | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | 日志与可观测性服务（本仓库） |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
-| | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin` |
+| | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `admin_api` |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
 | | beaver-server-online | [GitHub](https://github.com/beaver-im/beaver-server-online) | 在线文档服务（HTTP + Yjs WS） |
 | | beaver-server-open | [GitHub](https://github.com/beaver-im/beaver-server-open) | 开放平台 / 机器人服务 |
@@ -132,7 +132,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 - 闭源交付第三方、去掉署名或对外 SaaS 收费运营请采购商业授权
 
 完整免责与署名规范：[LEGAL.md](LEGAL.md)
-商业授权说明：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
+商业授权说明：[版权与商业授权](https://beaver-im.github.io/beaver-docs/community/license.html)
 联系：[751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star 历史

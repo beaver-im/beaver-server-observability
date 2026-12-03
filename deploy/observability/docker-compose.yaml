@@ -1,11 +1,11 @@
 services:
-  observability_api:
-    image: wsrh8888/observability_api:1.0.0
+  observability:
+    image: ghcr.io/beaver-im/observability_api:3.0.5
     container_name: observability_api
     network_mode: "host"
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ./observability.yaml:/etc/config.yaml:ro
+      - ./observability_api.yaml:/etc/config.yaml:ro
     restart: "no"
     pull_policy: always
 

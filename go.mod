@@ -1,4 +1,4 @@
-module github.com/wsrh8888/beaver-server-observability
+module github.com/beaver-im/beaver-server-observability
 
 go 1.26.8
 

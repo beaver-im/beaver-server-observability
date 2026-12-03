@@ -1,0 +1,29 @@
+# 部署配置批量替换规则模板（beaver-server-observability / observability_api）—— 骨架，new 全是占位符
+# 用法：复制本文件、把 new 填成真实部署值，再运行 ./config.sh --config <文件名>；生产直接用 config_prod.yaml。
+# 脚本只改写 deploy/dist/ 产物里的服务 yaml（不含 docker-compose.yaml）；app/ 与 deploy/ 源码配置不动。
+#
+# 约定：
+#   - old = 源码态当前生效值（deploy/observability/observability_api.yaml 里的原值），不要手改
+#   - new = 目标部署值；仍为 REPLACE_ME_* 的规则被脚本静默跳过，全占位时脚本直接拒绝执行
+#   - 带 key: 的是密钥；带 section: 的只在该 yaml 段标题下替换
+#   - S2S 密钥跨仓配对：改任何一条都要同步对端仓，否则换票或验签失败
+#
+# ⚠️ 填入真实值后本文件即含明文密码与密钥，勿直接提交公开仓库。
+#
+# ★ S2S 说明：
+#   - S2S.Secret (observability_api) / S2S.Clients.admin_api 主仓暂未纳入轮换，
+#     沿用源码态值（与 admin_api.yaml RemoteProxy.observability.ClientSecret 配对一致），本轮不改。
+
+rules:
+  etcd:
+    - name: Etcd 地址（宿主 2379:2379）
+      old: "Etcd: 127.0.0.1:2379"
+      new: "REPLACE_ME_ETCD_01"
+
+  opensearch:
+    - name: OpenSearch 地址（宿主映射 19200:9200，HTTPS）
+      old: "Addr: https://127.0.0.1:9200"
+      new: "REPLACE_ME_OPENSEARCH_01"
+    - name: OpenSearch 密码（与主仓线上 OpenSearch 初始管理员密码一致）
+      old: "Password: 'Demo@123456'"
+      new: "REPLACE_ME_OPENSEARCH_02"

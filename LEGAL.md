@@ -10,7 +10,7 @@
 
 1. **开源许可以根目录 [LICENSE](LICENSE)（MIT）为准。** MIT 授予使用权，项目整体版权不转移。
 2. 本文是免责声明与**使用规范 / 署名期望**；商业付费授权的产品线与报价以官方文档为准：
-   [版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
+   [版权与商业授权](https://beaver-im.github.io/beaver-docs/community/license.html)
 3. 「禁止转售 / OEM / SaaS」等额外商业约束，**仅对签署了书面商业授权合同的付费客户强制生效**。
 4. **无论是否购买商业授权**，仓库根目录 `LICENSE` 与源码头部版权注释**一律不得删除、篡改或替换**。付费「去署名」仅指采购方**自身内部部署**可去掉前端「关于」展示，**不等于**可删除 `LICENSE`，也**不等于**交付第三方成品或 SaaS 租户端可以去掉「关于」。
 
@@ -86,9 +86,9 @@ GitHub: https://github.com/beaver-im/beaver-server
 | 对外运营收费 IM 云平台 | SaaS 运营授权（租户可见端须保留「关于」；租户去标另购增值） |
 
 文档与报价：
-https://wsrh8888.github.io/beaver-docs/community/license.html
+https://beaver-im.github.io/beaver-docs/community/license.html
 
-联系：邮件 [751135385@qq.com](mailto:751135385@qq.com) · [文档社区页](https://wsrh8888.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-observability/issues)
+联系：邮件 [751135385@qq.com](mailto:751135385@qq.com) · [文档社区页](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-observability/issues)
 
 ### 举报
 
@@ -102,7 +102,7 @@ https://wsrh8888.github.io/beaver-docs/community/license.html
 
 1. **The open-source grant is the root [LICENSE](LICENSE) (MIT).** MIT grants usage rights; overall copyright does not transfer.
 2. This file is a disclaimer plus **community usage / attribution expectations**. Commercial product lines and pricing:
-   [Copyright & Commercial Licensing](https://wsrh8888.github.io/beaver-docs/community/license.html)
+   [Copyright & Commercial Licensing](https://beaver-im.github.io/beaver-docs/community/license.html)
 3. Extra commercial restrictions (resale / OEM / SaaS) are **binding on paying customers who signed a written commercial agreement**.
 4. **Whether or not you purchase a commercial license**, you **must not delete, alter, or replace** the root `LICENSE` or copyright headers. Paid “remove attribution” applies only to the licensee’s **own internal** UI About page—not to deleting `LICENSE`, and not to third-party delivered builds or SaaS tenant-facing UIs.
 
@@ -162,9 +162,9 @@ GitHub: https://github.com/beaver-im/beaver-server
 | Paid multi-tenant IM cloud | SaaS (tenant-facing UIs keep About; tenant whitelist is a paid add-on) |
 
 Details & pricing:
-https://wsrh8888.github.io/beaver-docs/community/license.html
+https://beaver-im.github.io/beaver-docs/community/license.html
 
-Contact: [751135385@qq.com](mailto:751135385@qq.com) · [Docs community](https://wsrh8888.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-observability/issues)
+Contact: [751135385@qq.com](mailto:751135385@qq.com) · [Docs community](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-observability/issues)
 
 ### Reporting
 
@@ -177,7 +177,7 @@ Cease use, report to authorities, preserve evidence, cooperate with investigatio
 - [LICENSE](LICENSE) — MIT
 - [SECURITY.md](SECURITY.md) — security policy
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contributing
-- [版权与商业授权（文档站）](https://wsrh8888.github.io/beaver-docs/community/license.html)
+- [版权与商业授权（文档站）](https://beaver-im.github.io/beaver-docs/community/license.html)
 
 ---
 
