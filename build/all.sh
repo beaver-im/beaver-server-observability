@@ -4,9 +4,14 @@ REGISTRY_URL="ghcr.io/beaver-im"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION")"
 PUBLISH_PROBE_MODULE="observability_api"
+FORCE="${FORCE:-0}"
 
 # 检查当前版本是否已发布到镜像仓库
 assert_version_not_published() {
+    if [ "$FORCE" = "1" ]; then
+        echo "⚠️  FORCE=1，跳过版本发布检查，将强制覆盖云端 $VERSION"
+        return 0
+    fi
     local image="$REGISTRY_URL/$PUBLISH_PROBE_MODULE:$VERSION"
     echo "🔍 检查版本 $VERSION 是否已发布..."
     if docker manifest inspect "$image" >/dev/null 2>&1; then
