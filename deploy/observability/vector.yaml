@@ -1,0 +1,53 @@
+data_dir: /var/lib/vector
+
+# 服务端日志采集：从 Docker 守护进程读取各业务容器 stdout，写入与客户端日志共用的 beaver-logs 索引。
+# 两类日志同桶，靠 source 字段区分（server=Vector 采集，client=客户端 SDK 上报），便于按 traceId 串联排查。
+# 应用只写本地 stdout，采集/缓冲/重试/背压全在 Vector 侧，业务进程不感知日志库状态。
+sources:
+  container_logs:
+    type: docker_logs
+    docker_host: unix:///var/run/docker.sock
+    exclude_containers:
+      - mysql
+      - redis
+      - etcd
+      - livekit
+      - rocketmq-namesrv
+      - rocketmq-broker
+      - rocketmq-init
+      - opensearch
+      - opensearch-dashboards
+      - vector
+
+transforms:
+  parse_server_logs:
+    type: remap
+    inputs:
+      - container_logs
+    source: |
+      service = .container_name
+      raw_ts = .timestamp
+      parsed, err = parse_json(.message)
+      if err == null {
+        . = parsed
+      }
+      .service = service
+      .source = "server"
+      if !exists(.@timestamp) {
+        .@timestamp = format_timestamp!(raw_ts, format: "%Y-%m-%dT%H:%M:%S%.3fZ")
+      }
+
+sinks:
+  opensearch_logs:
+    type: elasticsearch
+    inputs:
+      - parse_server_logs
+    endpoint: https://opensearch:9200
+    index: beaver-logs
+    auth:
+      strategy: basic
+      user: admin
+      password: 'Demo@123456'
+    tls:
+      verify_certificate: false
+      verify_hostname: false
