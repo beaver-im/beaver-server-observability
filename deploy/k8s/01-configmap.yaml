@@ -1,0 +1,46 @@
+# observability_api 的 K8s 配置（ConfigMap）。
+#
+# ⚠️ 下面 observability_api.yaml 里的占位符不会被任何代码展开：apply 前必须渲染，二选一：
+#   1) 渲染后 apply（推荐，取值来自 02-secret.yaml 里的 Secret）：
+#      set -a; . ./beaver-observability.env; set +a
+#      envsubst < 01-configmap.yaml | kubectl apply -f -
+#   2) 把占位符直接换成字面量再 apply（值含明文密钥，勿提交）。
+#
+# 服务发现：observability_api 启动即把 <podIP>:22800 注册到 etcd。它注册不是为了东西向 S2S，
+# 而是客户端日志上报经网关转发时，网关要能按 /services/observability_api/<addr> 找到上游。
+#
+# ⚠️ 日志采集器 Vector 不在本清单内：Compose 版用 docker_logs 源读 docker.sock，
+#    K8s 节点上是 containerd，正确形态是 DaemonSet + kubernetes_logs 源（另需 RBAC），需单独提供。
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: beaver-observability-config
+  namespace: beaver
+data:
+  observability_api.yaml: |
+    Name: observability
+    Host: 0.0.0.0
+    Port: 22800
+    Etcd:
+      Hosts:
+      - ${ETCD_ENDPOINT}
+      User: ${ETCD_USER}
+      Pass: ${ETCD_PASS}
+    Log:
+      Encoding: json
+      TimeFormat: 2006-01-02T15:04:05
+      Stat: false
+    # 机器面（东西向）：beaver-backend 用 client_credentials 换票后直连本服务查日志，不经网关。
+    # 密钥命名规范 beaver-s2s-{签发方}-{接收方}-{32hex}：Secret 是本仓入站验票，
+    # Clients 的键是调用方 client_id（etcd HTTP 名 {Name}），值必须与对端 RemoteProxy.observability.ClientSecret 逐字一致。
+    S2S:
+      Secret: ${S2S_OBSERVABILITY_INBOUND}
+      Clients:
+        admin_api:
+          ClientSecret: ${S2S_OBSERVABILITY_ADMIN}
+    # 单索引：服务端日志（Vector 采集，source=server）与客户端日志（SDK 上报，source 自报 main/render/flutter）同桶。
+    OpenSearch:
+      Addr: ${OPENSEARCH_ADDR}
+      Username: ${OPENSEARCH_USERNAME}
+      Password: ${OPENSEARCH_PASSWORD}
+      LogIndex: beaver-logs

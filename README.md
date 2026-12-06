@@ -95,7 +95,7 @@ goctl api go --api observability_api.api --dir . --home ../../../template
 
 ## 部署
 
-`deploy/docker-compose.yaml` 包含 `observability_api` 与 `vector`，配置在 `deploy/*.yaml` 与 `docker/vector/`。
+`deploy/docker/docker-compose.yaml` 包含 `observability_api` 与 `vector`，配置在 `deploy/docker/observability/`（`observability_api.yaml`、`vector.yaml`）；`deploy/k8s/` 是 `observability_api` 的 K8s 清单（草稿态，Vector 的 DaemonSet 形态未包含）。
 
 ## 文档与资源
 

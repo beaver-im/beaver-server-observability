@@ -30,9 +30,9 @@ if [ -z "$bin_path" ]; then
     exit 1
 fi
 
-# 在 deploy 根目录用通用 Dockerfile 构建（服务配置由各 compose 挂载，不进镜像）
-cd "$ROOT_DIR/deploy" || {
-    echo "Error: Directory deploy not found: $ROOT_DIR/deploy"
+# 在 deploy/docker 目录用通用 Dockerfile 构建（服务配置由各 compose 挂载，不进镜像）
+cd "$ROOT_DIR/deploy/docker" || {
+    echo "Error: Directory deploy/docker not found: $ROOT_DIR/deploy/docker"
     exit 1
 }
 

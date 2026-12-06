@@ -4,6 +4,6 @@ logs/
 node_modules
 
 # 生产配置与部署产物包（含明文密码/密钥）
-deploy/config_prod.yaml
-deploy/dist/
-deploy/vector-data/
+deploy/docker/config_prod.yaml
+deploy/**/dist/
+deploy/docker/vector-data/

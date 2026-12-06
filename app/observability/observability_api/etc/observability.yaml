@@ -2,7 +2,11 @@ Name: observability
 Host: 0.0.0.0
 Port: 22800
 # 北向服务发现：客户端日志上报经 gateway 转发到 observability_api，网关按 etcd 找地址。
-Etcd: 127.0.0.1:2379
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  User: beaver
+  Pass: 'beaver123456'
 Log:
   Encoding: json
   TimeFormat: 2006-01-02T15:04:05

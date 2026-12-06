@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: observability-api
+  namespace: beaver
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: observability-api
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: observability-api
+    spec:
+      # 不写 nodeSelector：core k8s 草稿里的 role: edge / role: data 依赖节点已打标，
+      # 直接照搬会让 pod 在未打标的集群上一直 Pending。按集群实际标签自行追加。
+      containers:
+        - name: observability-api
+          image: ghcr.io/beaver-im/observability_api:3.0.5
+          imagePullPolicy: IfNotPresent
+          args: ["-f", "/etc/config.yaml"]
+          ports:
+            - name: http
+              containerPort: 22800
+          # 代码里没有 /healthz、/readyz 路由，用 TCP 探活（端口起来即认为进程活着）。
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/config.yaml
+              subPath: observability_api.yaml
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: beaver-observability-config
+---
+# 网关按 etcd 里的 pod IP 转发客户端日志上报，Service 只提供集群内固定域名（排障 / 后台直连查询用）。
+apiVersion: v1
+kind: Service
+metadata:
+  name: observability-api
+  namespace: beaver
+spec:
+  selector:
+    app: observability-api
+  ports:
+    - name: http
+      port: 22800
+      targetPort: http
