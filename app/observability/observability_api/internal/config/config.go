@@ -30,6 +30,8 @@ type Config struct {
 	// Etcd 仅用于北向服务发现：客户端日志上报经 gateway 转发，网关按 etcd 找 observability_api。
 	// 东西向机器面（beaver-backend 查日志）仍按 RemoteProxy 内网地址直连，不经网关。
 	Etcd commonconfig.EtcdConf `json:",optional"`
+	// AdvertiseHost 是注册到 etcd 的广播地址；留空时读 POD_IP，再退回监听 host。
+	AdvertiseHost string `json:",optional"`
 	// S2S 机器面：Secret 验入站票，Clients 是允许换票的调用方注册表（fail-closed）。
 	S2S struct {
 		Secret  string

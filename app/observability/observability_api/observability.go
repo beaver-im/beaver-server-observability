@@ -50,7 +50,7 @@ func main() {
 
 	// 注册 etcd 只为北向服务发现：客户端日志上报经 gateway 转发到 observability_api。
 	// 东西向机器面（beaver-backend 查日志）仍按 RemoteProxy 内网地址直连，不经网关。
-	etcd.DeliveryAddress(c.Etcd.Addrs(), c.Etcd.User, c.Etcd.Pass, c.Name, fmt.Sprintf("%s:%d", c.Host, c.Port))
+	etcd.DeliveryAddress(c.Etcd.Addrs(), c.Etcd.User, c.Etcd.Pass, c.Name, fmt.Sprintf("%s:%d", c.Host, c.Port), c.AdvertiseHost)
 
 	fmt.Printf("Starting observability_api at %s:%d...\n", c.Host, c.Port)
 	server.Start()

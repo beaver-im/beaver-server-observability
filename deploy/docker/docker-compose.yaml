@@ -16,8 +16,10 @@
 services:
   # ---------------- observability ----------------
   observability_api:
-    image: ghcr.io/beaver-im/observability_api:3.0.5
+    image: ghcr.io/beaver-im/observability_api:3.0.7
     container_name: observability_api
+    environment:
+      - POD_IP=${POD_IP:?export POD_IP=this-host-reachable-ip}
     network_mode: "host"
     volumes:
       - /etc/localtime:/etc/localtime:ro

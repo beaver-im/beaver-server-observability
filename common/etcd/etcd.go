@@ -23,6 +23,7 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"os"
 	"strings"
 	"time"
 
@@ -73,17 +74,30 @@ func initEtcd(etcdAddrs []string, user, pass string) (*clientv3.Client, error) {
 }
 
 // DeliveryAddress 注册服务地址到 etcd，并设置租约。
-func DeliveryAddress(etcdAddrs []string, user, pass, serviceName, addr string) {
+// ResolveAdvertiseIP 决定注册到 etcd 的 IP。
+// 优先级：显式 AdvertiseHost > 已配置的监听 host > POD_IP > 网卡探测。
+// 监听仍可保持 0.0.0.0，注册地址则由 POD_IP / AdvertiseHost 显式给出。
+func ResolveAdvertiseIP(host, advertiseHost string) string {
+	if advertiseHost != "" {
+		return advertiseHost
+	}
+	if host != "" && host != "0.0.0.0" {
+		return host
+	}
+	if ip := os.Getenv("POD_IP"); ip != "" {
+		return ip
+	}
+	return netx.InternalIp()
+}
+
+func DeliveryAddress(etcdAddrs []string, user, pass, serviceName, addr, advertiseHost string) {
 	list := strings.Split(addr, ":")
 	if len(list) != 2 {
 		logx.Error("addr格式错误")
 		return
 	}
-	ip := list[0]
-	if ip == "0.0.0.0" {
-		ip = netx.InternalIp()
-		addr = strings.ReplaceAll(addr, "0.0.0.0", ip)
-	}
+	ip := ResolveAdvertiseIP(list[0], advertiseHost)
+	addr = ip + ":" + list[1]
 
 	client, err := initEtcd(etcdAddrs, user, pass)
 	if err != nil {
