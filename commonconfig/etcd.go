@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server-observability
@@ -40,4 +40,9 @@ func (c EtcdConf) Addrs() []string {
 		}
 	}
 	return out
+}
+// HTTPDiscoveryName 把 yaml 短名（如 account、open）变成 etcd HTTP 服务发现名（account_api、open_api）。
+// 与 gateway ServiceAlias / 默认 {segment}_api 规则一致；勿把 URL 路径段直接当作注册名。
+func HTTPDiscoveryName(shortName string) string {
+	return strings.TrimSpace(shortName) + "_api"
 }

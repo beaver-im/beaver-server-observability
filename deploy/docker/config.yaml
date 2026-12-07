@@ -1,4 +1,4 @@
-# 部署配置批量替换规则模板（beaver-server-observability / observability_api）—— 骨架，new 全是占位符
+﻿# 部署配置批量替换规则模板（beaver-server-observability / observability_api）—— 骨架，new 全是占位符
 # 用法：复制本文件、把 new 填成真实部署值，再运行 ./config.sh --config <文件名>；生产直接用 config_prod.yaml。
 # 脚本只改写 deploy/**/dist/ 产物里的服务 yaml（不含 docker-compose.yaml）；app/ 与 deploy/ 源码配置不动。
 #
@@ -20,10 +20,10 @@ rules:
       old: "127.0.0.1:2379"
       new: "REPLACE_ME_ETCD_01"
     - name: Etcd 用户名
-      old: "User: beaver"
+      old: "User: root"
       new: "REPLACE_ME_ETCD_02"
     - name: Etcd 密码
-      old: "Pass: 'beaver123456'"
+      old: "Pass: 'root123456'"
       new: "REPLACE_ME_ETCD_03"
 
   opensearch:

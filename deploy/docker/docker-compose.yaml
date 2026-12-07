@@ -12,6 +12,8 @@
 #   docker compose ps
 #   docker compose logs -f observability_api vector
 #   docker compose down
+#
+# POD_IP：注册进 etcd 的本机可达 IP（仅 IP，无端口）。多机时改本文件 POD_IP 为该机可达 IP。
 
 services:
   # ---------------- observability ----------------
@@ -19,7 +21,7 @@ services:
     image: ghcr.io/beaver-im/observability_api:3.0.7
     container_name: observability_api
     environment:
-      - POD_IP=${POD_IP:?export POD_IP=this-host-reachable-ip}
+      - POD_IP=127.0.0.1
     network_mode: "host"
     volumes:
       - /etc/localtime:/etc/localtime:ro

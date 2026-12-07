@@ -23,12 +23,12 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
-	"os"
 	"strings"
 	"time"
 
+	"github.com/beaver-im/beaver-server-observability/commonconfig"
+
 	"github.com/zeromicro/go-zero/core/logx"
-	"github.com/zeromicro/go-zero/core/netx"
 	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
@@ -74,29 +74,13 @@ func initEtcd(etcdAddrs []string, user, pass string) (*clientv3.Client, error) {
 }
 
 // DeliveryAddress 注册服务地址到 etcd，并设置租约。
-// ResolveAdvertiseIP 决定注册到 etcd 的 IP。
-// 优先级：显式 AdvertiseHost > 已配置的监听 host > POD_IP > 网卡探测。
-// 监听仍可保持 0.0.0.0，注册地址则由 POD_IP / AdvertiseHost 显式给出。
-func ResolveAdvertiseIP(host, advertiseHost string) string {
-	if advertiseHost != "" {
-		return advertiseHost
-	}
-	if host != "" && host != "0.0.0.0" {
-		return host
-	}
-	if ip := os.Getenv("POD_IP"); ip != "" {
-		return ip
-	}
-	return netx.InternalIp()
-}
-
-func DeliveryAddress(etcdAddrs []string, user, pass, serviceName, addr, advertiseHost string) {
+func DeliveryAddress(etcdAddrs []string, user, pass, serviceName, addr string) {
 	list := strings.Split(addr, ":")
 	if len(list) != 2 {
 		logx.Error("addr格式错误")
 		return
 	}
-	ip := ResolveAdvertiseIP(list[0], advertiseHost)
+	ip := commonconfig.ResolveAdvertiseIP(list[0])
 	addr = ip + ":" + list[1]
 
 	client, err := initEtcd(etcdAddrs, user, pass)
