@@ -31,6 +31,7 @@ import (
 	"github.com/beaver-im/beaver-server-observability/app/observability/observability_api/internal/svc"
 	"github.com/beaver-im/beaver-server-observability/commonconfig"
 	"github.com/beaver-im/beaver-server-observability/common/etcd"
+	httpMiddleware "github.com/beaver-im/beaver-server-observability/common/middleware/http"
 	"github.com/beaver-im/beaver-server-observability/utils/beaverlog"
 )
 
@@ -41,10 +42,13 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
+
 	beaverlog.InitFromConf(c.RestConf.ServiceConf)
 
 	server := rest.MustNewServer(c.RestConf)
 	defer server.Stop()
+
+	server.Use(httpMiddleware.TraceMiddleware)
 
 	ctx := svc.NewServiceContext(c)
 	handler.RegisterHandlers(server, ctx)
