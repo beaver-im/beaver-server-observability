@@ -58,7 +58,7 @@ goctl api validate --api observability_api.api
 goctl api go --api observability_api.api --dir . --home ../../../template
 ```
 
-Deployment manifests are in `deploy/docker-compose.yaml` (`observability_api` + `vector`).
+Deployment manifests are in `deploy/docker/docker-compose.yaml` (`observability_api` + `vector`); `deploy/k8s/` holds the K8s manifests for `observability_api` (draft; the Vector DaemonSet is not included).
 
 ## Documentation & Resources
 

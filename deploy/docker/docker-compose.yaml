@@ -1,0 +1,41 @@
+# Beaver IM 可观测性服务（beaver-server-observability）Compose
+#
+# 约定：
+# - 两个容器：observability_api（22800，客户端日志上报 + 后台查询）与 vector（服务端日志采集）。
+# - 服务配置仍放在按域命名的目录里（observability/），便于按服务维护。
+# - 日志单桶：服务端（Vector 采集，source=server）与客户端（SDK 上报，source 自报）同写 beaver-logs。
+# - observability_api 用 host 网络（网关按 etcd 找它）；vector 只挂 docker.sock，不需要网络。
+#
+# 常用命令：
+#   docker compose pull
+#   docker compose up -d
+#   docker compose ps
+#   docker compose logs -f observability_api vector
+#   docker compose down
+#
+# POD_IP：注册进 etcd 的本机可达 IP（仅 IP，无端口）。多机时改本文件 POD_IP 为该机可达 IP。
+
+services:
+  # ---------------- observability ----------------
+  observability_api:
+    image: ghcr.io/beaver-im/observability_api:3.0.7
+    container_name: observability_api
+    environment:
+      - POD_IP=127.0.0.1
+    network_mode: "host"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./observability/observability_api.yaml:/etc/config.yaml:ro
+    restart: "no"
+    pull_policy: always
+
+  # 服务端日志采集：只读 docker.sock，收集业务容器 stdout 打 source=server 后写 beaver-logs（与客户端日志同桶）。
+  vector:
+    image: timberio/vector:0.46.1-alpine
+    container_name: vector
+    restart: "no"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./observability/vector.yaml:/etc/vector/vector.yaml:ro
+      - ./vector-data:/var/lib/vector
+    command: --config /etc/vector/vector.yaml

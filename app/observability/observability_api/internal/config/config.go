@@ -19,14 +19,17 @@
 
 package config
 
-import "github.com/zeromicro/go-zero/rest"
+import (
+	"github.com/beaver-im/beaver-server-observability/commonconfig"
+	"github.com/zeromicro/go-zero/rest"
+)
 
 // Config 可观测性服务：日志写入 + 日志检索，不含统计/埋点/MQ。
 type Config struct {
 	rest.RestConf
 	// Etcd 仅用于北向服务发现：客户端日志上报经 gateway 转发，网关按 etcd 找 observability_api。
 	// 东西向机器面（beaver-backend 查日志）仍按 RemoteProxy 内网地址直连，不经网关。
-	Etcd string `json:",optional"`
+	Etcd commonconfig.EtcdConf `json:",optional"`
 	// S2S 机器面：Secret 验入站票，Clients 是允许换票的调用方注册表（fail-closed）。
 	S2S struct {
 		Secret  string

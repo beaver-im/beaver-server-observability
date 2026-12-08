@@ -2,23 +2,23 @@
 
 # 按规则文件把部署产物 dist/ 里的服务配置从 old 值替换成 new 值，并生成完整产物包。
 #
-# 关键约定：只改 dist/ 产物，绝不就地改写 app/ 与 deploy/ 的源码配置。
-#   deploy/*/*.yaml   = 源码态（old 值，进仓库）
-#   config_prod.yaml  = 规则文件（old=源码态值，new=生产目标值）
-#   dist/             = 生产产物（new 值，含明文密钥，已被 .gitignore 忽略）
+# 关键约定：只改 dist/ 产物，绝不就地改写 app/ 与 deploy/docker/ 的源码配置。
+#   deploy/docker/*/*.yaml = 源码态（old 值，进仓库）
+#   config_prod.yaml       = 规则文件（old=源码态值，new=生产目标值）
+#   dist/                  = 生产产物（new 值，含明文密钥，已被 .gitignore 忽略）
 #
-# 产物结构（与 deploy/ 平级一致，start/stop/update 按子目录找 docker-compose.yaml）：
+# 产物结构（统一根 compose + 分服务配置）：
 #   dist/
 #     start.sh  stop.sh  update.sh
+#     docker-compose.yaml  ← 由 deploy/docker/docker-compose.yaml 复制而来
 #     observability/   ← 服务目录（日志采集与可观测性服务，22800，含 vector.yaml）
-#     config.yaml   ← 规则文件原样副本（old=当前值 / new=目标值）
+#     config.yaml          ← 规则文件原样副本（old=当前值 / new=目标值）
 #
 # 用法：./config.sh [--config <file>]  （默认读 config.yaml 模板；生产用 --config config_prod.yaml）
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONFIG_FILE="$SCRIPT_DIR/config.yaml"
 
 # ============================================================================
@@ -189,7 +189,7 @@ if [[ ! $REPLY =~ ^[Yy]$ ]]; then
 fi
 
 # ============================================================================
-# 第一步：构建 dist 产物骨架（脚本 + 服务目录 + 规则文件副本）
+# 第一步：构建 dist 产物骨架（脚本 + 根 compose + 服务配置目录 + 规则文件副本）
 # ============================================================================
 DIST_DIR="$SCRIPT_DIR/dist"
 BUILD_SCRIPTS=(start.sh stop.sh update.sh)
@@ -214,7 +214,15 @@ for s in "${BUILD_SCRIPTS[@]}"; do
     echo "  + $s"
 done
 
-echo "📦 拷贝服务目录:"
+echo "📦 拷贝根 compose:"
+if [ ! -f "$SCRIPT_DIR/docker-compose.yaml" ]; then
+    echo "❌ 缺少根目录 docker-compose.yaml"
+    exit 1
+fi
+cp -p "$SCRIPT_DIR/docker-compose.yaml" "$DIST_DIR/docker-compose.yaml"
+echo "  + docker-compose.yaml"
+
+echo "📦 拷贝服务配置目录:"
 for d in "${SERVICE_DIRS[@]}"; do
     if [ ! -d "$SCRIPT_DIR/$d" ]; then
         echo "❌ 缺少目录 $d"
@@ -223,6 +231,10 @@ for d in "${SERVICE_DIRS[@]}"; do
     cp -rp "$SCRIPT_DIR/$d" "$DIST_DIR/$d"
     echo "  + $d/"
 done
+
+# Vector 的磁盘缓冲目录：compose 里挂到 /var/lib/vector，空目录由容器写入。
+echo "📁 准备 Vector 缓冲目录: $DIST_DIR/vector-data"
+mkdir -p "$DIST_DIR/vector-data"
 
 echo "🔑 生成 dist/config.yaml:"
 # 规则文件原样改名进产物：old 保持「当前生效值」，new 保持「目标值」，
