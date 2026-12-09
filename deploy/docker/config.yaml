@@ -11,7 +11,7 @@
 # ⚠️ 填入真实值后本文件即含明文密码与密钥，勿直接提交公开仓库。
 #
 # ★ S2S 说明：
-#   - S2S.Secret (observability_api) / S2S.Clients.admin_api 主仓暂未纳入轮换，
+#   - S2S.Secret (observability_api) / S2S.Clients.admin 主仓暂未纳入轮换，
 #     沿用源码态值（与 admin_api.yaml RemoteProxy.observability.ClientSecret 配对一致），本轮不改。
 
 rules:
