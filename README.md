@@ -1,14 +1,14 @@
 # Beaver Server Observability — 海狸 IM 日志与可观测性服务
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.1.4-blue.svg)](VERSION)
 [![Go](https://img.shields.io/badge/go-1.26.8-blue.svg)](https://golang.org/)
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ群](https://img.shields.io/badge/QQ群-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
 核心仓 `beaver-server` 保持低配闭环（`beaverlog` 只写本地 logx/stdout，不接 MQ、不接 OpenSearch），本仓作为独立可选增值服务统一承担服务端日志采集与客户端日志上报/检索，未部署本服务时核心 IM 仍可正常使用。
 
-**当前版本：[3.0.4](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 为准）
+**当前版本：[3.1.0](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 为准）
 
 [English](README_EN.md) | [中文](README.md)
 

@@ -19,7 +19,7 @@ spec:
       # 直接照搬会让 pod 在未打标的集群上一直 Pending。按集群实际标签自行追加。
       containers:
         - name: observability-api
-          image: ghcr.io/beaver-im/observability_api:3.0.5
+          image: ghcr.io/beaver-im/observability_api:3.1.0
           imagePullPolicy: IfNotPresent
           args: ["-f", "/etc/config.yaml"]
           ports:

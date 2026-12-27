@@ -4,7 +4,7 @@
 #
 # 用法：
 #   ./update.sh 20241201-143052
-#   ./update.sh 3.0.5
+#   ./update.sh 3.1.0
 
 set -euo pipefail
 

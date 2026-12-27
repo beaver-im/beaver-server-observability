@@ -36,7 +36,7 @@ data:
     S2S:
       Secret: ${S2S_OBSERVABILITY_INBOUND}
       Clients:
-        admin_api:
+        admin:
           ClientSecret: ${S2S_OBSERVABILITY_ADMIN}
     # 单索引：服务端日志（Vector 采集，source=server）与客户端日志（SDK 上报，source 自报 main/render/flutter）同桶。
     OpenSearch:
