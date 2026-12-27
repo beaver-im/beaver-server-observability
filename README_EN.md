@@ -1,14 +1,14 @@
 # Beaver Server Observability — Beaver IM Logging & Observability Service
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.1.4-blue.svg)](VERSION)
 [![Go](https://img.shields.io/badge/go-1.26.8-blue.svg)](https://golang.org/)
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ Group](https://img.shields.io/badge/QQ-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
 Keeps core `beaver-server` lightweight (`beaverlog` writes only local logx/stdout without MQ or OpenSearch), while providing an independent, optional value-added service for centralized server log collection (Vector) and client log ingestion/querying (`observability_api` + OpenSearch). Core IM works normally without deploying this service.
 
-**Current version: [3.0.4](VERSION)** (see [`VERSION`](VERSION))
+**Current version: [3.1.0](VERSION)** (see [`VERSION`](VERSION))
 
 [English](README_EN.md) | [中文](README.md)
 

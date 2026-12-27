@@ -26,7 +26,7 @@ x-logging: &default-logging
 services:
   # ---------------- observability ----------------
   observability_api:
-    image: ghcr.io/beaver-im/observability_api:3.0.7
+    image: ghcr.io/beaver-im/observability_api:3.1.0
     container_name: observability_api
     environment:
       - POD_IP=127.0.0.1
